@@ -21,12 +21,17 @@ async function getRepos() {
   }
   console.log("total d'octects de code:",somme);
   const liste = document.querySelector("#stats");
-  for (const language in totals){
+  const classement = Object.entries(totals);
+  classement.sort((a, b) => b[1] - a[1]);
+  for (const  paire of classement){
+    const language = paire[0]
    pourcentage = (totals[language]/somme)*100
-   console.log("le pourcentage de",language,"est de",pourcentage.toFixed(1),"%");
+   if ( pourcentage >= 1){
     const ligne = document.createElement("li");
     ligne.textContent = language +":"+ pourcentage.toFixed(1)+"%" ;
     liste.append(ligne);
+   }
+   console.log("le pourcentage de",language,"est de",pourcentage.toFixed(1),"%");
   }
 }
 getRepos();

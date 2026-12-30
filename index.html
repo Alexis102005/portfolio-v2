@@ -2,11 +2,339 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Portfolio v2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexis — Développeur fullstack à Dakar</title>
+  <meta name="description" content="Portfolio d'Alexis, développeur fullstack à Dakar : projets, stats GitHub, parcours et contact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Portfolio v2</h1>
-   <ul id="stats"></ul>
-  <script src="script.js"></script>
+
+<!-- Icônes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/><path d="M5 16l.6 1.6L7 18l-1.4.5L5 20l-.5-1.4L3 18l1.5-.4L5 16z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-9M15 6h6v6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 7 5 5-5 5M12 17h8"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.4c2.2.7 3.6 2.6 4 5.6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+</svg>
+
+<!-- ===================== PROLOGUE ===================== -->
+<section class="prologue" id="prologue" aria-label="Prologue">
+  <div class="prologue-viewport">
+    <canvas id="terrain" aria-hidden="true"></canvas>
+    <div class="prologue-content">
+      <p class="prologue-label" id="prologue-label">✦ ✦ ✦ &nbsp;PROLOGUE&nbsp; ✦ ✦ ✦</p>
+      <div class="prologue-quote" id="prologue-quote">
+        <p><span>« ENTRE L’OCÉAN ET LE CLAVIER, LÀ OÙ DAKAR S’ÉVEILLE,</span></p>
+        <p><span>JE TRANSFORME DES IDÉES EN PRODUITS WEB —</span></p>
+        <p><span>DE L’API JUSQU’À LA DERNIÈRE MICRO-INTERACTION. »</span></p>
+        <p class="prologue-sign"><span>— ALEXIS, DÉVELOPPEUR FULLSTACK</span></p>
+      </div>
+      <button class="prologue-hint" id="prologue-hint" type="button" aria-label="Descendre vers le portfolio">
+        <span>DÉFILEZ</span><i class="hint-line"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="hero">
+  <div class="halo halo-1"></div>
+  <div class="halo halo-2"></div>
+  <div class="halo halo-3"></div>
+  <div class="halo halo-photo"></div>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="logo" href="#hero" aria-label="Alexis — accueil">
+      <span class="logo-mark">A.</span>
+      <span class="logo-word">ALEXIS</span>
+    </a>
+    <div class="dock" id="dock">
+      <button class="dock-btn" data-project="0"><span class="dock-num">01</span>Waxit</button>
+      <button class="dock-btn" data-project="1"><span class="dock-num">02</span>Teranga Pay</button>
+      <button class="dock-btn" data-project="2"><span class="dock-num">03</span>Ndiago</button>
+      <button class="dock-btn" data-project="3"><span class="dock-num">04</span>Sunu Learn</button>
+    </div>
+    <a class="nav-cta" href="#contact">
+      <svg class="ic"><use href="#i-mail"/></svg>Me contacter
+    </a>
+    <button class="nav-burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg class="ic"><use href="#i-menu"/></svg>
+    </button>
+  </nav>
+  <div class="nav-rule"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#projets">Projets</a>
+    <a href="#stats-section">Stats GitHub</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="hero-inner">
+    <!-- Photo -->
+    <div class="photo-stage">
+      <div class="orb" id="orb" aria-hidden="true"></div>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+      <figure class="photo-card" id="photo-card">
+        <div class="photo-slot">
+          <img src="photo.jpg" alt="Portrait d’Alexis, développeur fullstack à Dakar" onerror="this.classList.add('missing')">
+          <span class="photo-placeholder">PHOTO<br><small>à remplacer · photo.jpg</small></span>
+        </div>
+        <figcaption class="photo-meta">
+          <span class="photo-id"><strong>ALEXIS</strong><small>FULLSTACK · DAKAR</small></span>
+          <span class="photo-chip"><i class="dot"></i>Dispo</span>
+        </figcaption>
+      </figure>
+      <div class="photo-badge" aria-hidden="true"><svg class="ic"><use href="#i-sparkles"/></svg></div>
+      <div class="photo-spark" aria-hidden="true">✦</div>
+      <div class="photo-tag"><svg class="ic"><use href="#i-code"/></svg>React · Node · 3D</div>
+    </div>
+
+    <!-- Texte -->
+    <div class="hero-copy">
+      <div class="avail anim"><i class="dot"></i>DISPONIBLE POUR DE NOUVEAUX PROJETS</div>
+      <h1 class="hero-title">
+        <span class="anim">Salut,</span>
+        <span class="anim">moi c’est</span>
+        <span class="name-row"><span class="name-pill">Alexis</span></span>
+      </h1>
+      <p class="hero-subhead"><span id="typed"></span><i class="caret" id="caret"></i></p>
+      <p class="hero-lede anim">Je conçois des produits web rapides, utiles et agréables — de l’API jusqu’à la dernière micro-interaction.</p>
+      <div class="hero-actions anim">
+        <a class="btn btn-primary" href="#projets">Ouvrir le coffre <svg class="ic"><use href="#i-chevron-down"/></svg></a>
+        <a class="btn btn-secondary" href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Me contacter</a>
+      </div>
+      <p class="hero-stack anim"><span>STACK</span>React · Node.js · TypeScript · PostgreSQL</p>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#projets">
+    <svg class="ic"><use href="#i-chevron-down"/></svg>DÉFILE POUR OUVRIR LE COFFRE
+  </a>
+</header>
+
+<main>
+<!-- ===================== PROJETS ===================== -->
+<section class="projects" id="projets">
+  <div class="proj-fade" aria-hidden="true"></div>
+  <div class="proj-grid">
+    <div class="proj-head reveal">
+      <p class="eyebrow">02 / PROJETS</p>
+      <h2 class="section-title">Le coffre aux projets</h2>
+      <p class="lede">Quatre projets enfermés. Ouvre le coffre, puis clique sur un parchemin pour découvrir la stack, les difficultés et les liens.</p>
+      <div class="pill-hint"><svg class="ic"><use href="#i-lock"/></svg><span id="chest-hint">Clique sur le coffre pour l’ouvrir</span></div>
+      <ol class="steps">
+        <li>1. Le coffre tremble, puis s’ouvre d’un coup.</li>
+        <li>2. Les parchemins jaillissent et se déroulent.</li>
+        <li>3. Un clic sur un parchemin affiche ses détails.</li>
+      </ol>
+    </div>
+
+    <div class="chest-stage reveal" id="chest-stage">
+      <div class="stage-glow"></div>
+      <span class="spark s1">✦</span><span class="spark s2">✦</span>
+
+      <!-- Coffre fermé -->
+      <button class="chest chest-closed" id="chest-closed" type="button" aria-label="Ouvrir le coffre aux projets">
+        <span class="chest-tap">CLIQUE POUR OUVRIR</span>
+        <span class="chest-shadow"></span>
+        <span class="chest-base">
+          <span class="band b1"></span><span class="band b2"></span>
+          <span class="lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+        </span>
+        <span class="chest-lid">
+          <span class="lid-handle"></span><span class="lid-band"></span>
+        </span>
+        <span class="spark s3">✦</span><span class="spark s4">✦</span>
+      </button>
+
+      <!-- Coffre ouvert -->
+      <div class="chest-open" id="chest-open" aria-hidden="true">
+        <span class="open-glow"></span>
+        <span class="spark s5">✦</span><span class="spark s6">✦</span>
+        <span class="open-lid"><span class="open-lid-band"></span></span>
+        <span class="open-base">
+          <span class="band b1"></span><span class="band b2"></span>
+          <span class="lock"><svg class="ic"><use href="#i-key"/></svg></span>
+        </span>
+
+        <div class="scrolls">
+          <button class="scroll" data-project="0" type="button">
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-file"/></svg><span class="s-num">01</span><strong>Waxit</strong><small>E-COMMERCE</small><span class="roll bottom"></span></span>
+            <span class="scroll-cta">DÉROULER</span>
+          </button>
+          <button class="scroll" data-project="1" type="button">
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-credit-card"/></svg><span class="s-num">02</span><strong>Teranga Pay</strong><small>FINTECH</small><span class="roll bottom"></span></span>
+            <span class="scroll-cta">DÉROULER</span>
+          </button>
+          <button class="scroll" data-project="2" type="button">
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-chart"/></svg><span class="s-num">03</span><strong>Ndiago</strong><small>DASHBOARD</small><span class="roll bottom"></span></span>
+            <span class="scroll-cta">DÉROULER</span>
+          </button>
+          <button class="scroll" data-project="3" type="button">
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-bookmark"/></svg><span class="s-num">04</span><strong>Sunu Learn</strong><small>EDTECH</small><span class="roll bottom"></span></span>
+            <span class="scroll-cta">DÉROULER</span>
+          </button>
+        </div>
+
+        <button class="chest-close-btn" id="chest-close" type="button">Refermer le coffre</button>
+      </div>
+
+      <p class="stage-caption">LE COFFRE AUX PROJETS</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS GITHUB ===================== -->
+<section class="stats" id="stats-section">
+  <div class="stats-head reveal">
+    <p class="eyebrow">03 / GITHUB EN CHIFFRES</p>
+    <h2 class="section-title">Ce que je code, en pourcentage</h2>
+    <p class="lede">Répartition des langages de mes dépôts publics GitHub, calculée par octets de code. Les langages sous 1 % sont masqués.</p>
+    <div class="pill-hint"><svg class="ic"><use href="#i-chart"/></svg><span>STATS RÉELLES — API GITHUB · @ALEXIS102005</span></div>
+  </div>
+  <ul id="stats" class="stats-cards" aria-live="polite">
+    <li class="stats-loading">Chargement des stats GitHub…</li>
+  </ul>
+  <div class="stats-foot reveal">
+    <span class="stats-total"><svg class="ic"><use href="#i-trend"/></svg><span id="stats-total-text">Calcul en cours…</span></span>
+    <span class="stats-note">Calculé depuis l’API GitHub · @Alexis102005</span>
+  </div>
+</section>
+
+<!-- ===================== PARCOURS ===================== -->
+<section class="parcours" id="parcours">
+  <div class="halo p-halo-1"></div>
+  <div class="halo p-halo-2"></div>
+  <div class="parcours-grid">
+    <div class="parcours-head reveal">
+      <p class="eyebrow light">04 / PARCOURS</p>
+      <h2 class="section-title cream">Mon parcours, en trois temps</h2>
+      <p class="lede light">Du premier site vitrine aux applications complètes. Les dates et les intitulés sont des exemples à ajuster avec ton vrai CV.</p>
+      <div class="pill-hint glass-pill"><svg class="ic"><use href="#i-file"/></svg><span>CONTENU À COMPLÉTER</span></div>
+
+      <div class="cv-card">
+        <span class="cv-icon"><svg class="ic"><use href="#i-file"/></svg></span>
+        <h3>Mon CV en PDF</h3>
+        <p>Le document viendra ici. L’emplacement est prêt : il suffira de déposer le PDF et de mettre le lien de téléchargement.</p>
+        <a class="btn btn-surface" href="cv.pdf" download><svg class="ic"><use href="#i-download"/></svg>Télécharger le CV</a>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-item reveal">
+        <span class="tl-year"><span class="mono">01</span><small>2024 — AUJOURD’HUI</small></span>
+        <span class="tl-body">
+          <strong>Freelance fullstack</strong>
+          <small class="tl-place">Dakar · missions clients</small>
+          <p>Conception d’applications web sur mesure, de la base de données au déploiement. Exemple à remplacer par ton expérience réelle.</p>
+        </span>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-year"><span class="mono">02</span><small>2022 — 2024</small></span>
+        <span class="tl-body">
+          <strong>Développeur web</strong>
+          <small class="tl-place">Startup · produit SaaS</small>
+          <p>Construction de tableaux de bord et d’outils internes en React et Node.js. Exemple à remplacer par ton expérience réelle.</p>
+        </span>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-year"><span class="mono">03</span><small>2020 — 2022</small></span>
+        <span class="tl-body">
+          <strong>Formation développement</strong>
+          <small class="tl-place">Bases web · autodidacte</small>
+          <p>HTML, CSS, JavaScript, puis spécialisation TypeScript et React. Exemple à remplacer par ta vraie formation.</p>
+        </span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <div class="halo c-halo-1"></div>
+  <div class="halo c-halo-2"></div>
+  <div class="contact-main reveal">
+    <p class="eyebrow sun">05 / CONTACT</p>
+    <h2 class="contact-title">On construit quelque chose ?</h2>
+    <p class="contact-lede">Un projet, une idée, un site à refaire ? Écris-moi, je réponds vite.</p>
+    <div class="avail glass-pill"><i class="dot"></i>DISPONIBLE POUR DE NOUVEAUX PROJETS</div>
+    <a class="contact-email" href="mailto:bonjour@alexis.dev">
+      <svg class="ic"><use href="#i-mail"/></svg><span>bonjour@alexis.dev</span><svg class="ic"><use href="#i-arrow-up-right"/></svg>
+    </a>
+    <p class="contact-note">E-MAIL D’EXEMPLE — À REMPLACER PAR TON ADRESSE</p>
+    <div class="socials">
+      <a class="social" href="https://github.com/Alexis102005" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>GitHub</a>
+      <a class="social" href="#" aria-label="LinkedIn — lien à remplacer"><svg class="ic"><use href="#i-users"/></svg>LinkedIn</a>
+      <a class="social" href="#" aria-label="X / Twitter — lien à remplacer"><svg class="ic"><use href="#i-share"/></svg>X / Twitter</a>
+    </div>
+  </div>
+  <div class="contact-rule"></div>
+  <div class="contact-foot">
+    <span>© 2026 Alexis · Dakar, Sénégal</span>
+    <span>CONÇU AVEC REACT · NODE.JS · TYPESCRIPT</span>
+  </div>
+</section>
+</main>
+
+<!-- ===================== PARCHEMIN (modale) ===================== -->
+<div class="modal" id="parchment" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="paper" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <button class="paper-close" type="button" data-close aria-label="Refermer le parchemin"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="roll-bar top"></div>
+    <div class="paper-head">
+      <div>
+        <p class="eyebrow" id="p-label"></p>
+        <h2 id="p-title"></h2>
+        <p class="paper-desc" id="p-desc"></p>
+      </div>
+      <span class="paper-badge"><svg class="ic"><use href="#p-badge-icon"/></svg></span>
+    </div>
+    <div class="paper-body">
+      <div class="paper-col">
+        <p class="col-label">DIFFICULTÉS RENCONTRÉES</p>
+        <ul class="diff-list" id="p-diff"></ul>
+      </div>
+      <div class="paper-col">
+        <p class="col-label">STACK</p>
+        <div class="chips" id="p-chips"></div>
+        <p class="col-label">LIENS</p>
+        <div class="paper-links" id="p-links"></div>
+        <p class="links-note">LIENS D’EXEMPLE — À REMPLACER PAR LES VRAIS</p>
+      </div>
+    </div>
+    <div class="paper-foot">
+      <span class="foot-label" id="p-foot"></span>
+      <button class="btn btn-primary" type="button" data-close><svg class="ic"><use href="#i-x"/></svg>Refermer le parchemin</button>
+    </div>
+    <div class="roll-bar bottom"></div>
+  </article>
+</div>
+
+<script src="terrain.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

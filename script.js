@@ -2,6 +2,14 @@ const USERNAME = "Alexis102005";
 
 async function getRepos() {
   const response = await fetch(`https://api.github.com/users/${USERNAME}/repos`);
+  if (!response.ok) {
+    const liste = document.querySelector("#stats");
+    const ligne = document.createElement("li");
+    ligne.textContent = "Github number limit request by hour reached " ;
+    liste.append(ligne);
+  console.log("Github number limit request by hour reached");
+  return;
+}
   const repos = await response.json();
   const totals = {};
   let somme = 0;

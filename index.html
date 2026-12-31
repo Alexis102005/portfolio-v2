@@ -61,6 +61,8 @@
 
 <!-- ===================== HERO ===================== -->
 <header class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-dawn" aria-hidden="true"></div>
   <div class="halo halo-1"></div>
   <div class="halo halo-2"></div>
   <div class="halo halo-3"></div>
@@ -143,17 +145,12 @@
     <div class="proj-head reveal">
       <p class="eyebrow">02 / PROJETS</p>
       <h2 class="section-title">Le coffre aux projets</h2>
-      <p class="lede">Quatre projets enfermés. Ouvre le coffre, puis clique sur un parchemin pour découvrir la stack, les difficultés et les liens.</p>
-      <div class="pill-hint"><svg class="ic"><use href="#i-lock"/></svg><span id="chest-hint">Clique sur le coffre pour l’ouvrir</span></div>
-      <ol class="steps">
-        <li>1. Le coffre tremble, puis s’ouvre d’un coup.</li>
-        <li>2. Les parchemins jaillissent et se déroulent.</li>
-        <li>3. Un clic sur un parchemin affiche ses détails.</li>
-      </ol>
+      <p class="lede">Quatre projets de pirate enfermés dans un coffre. Ouvre le coffre, puis choisis un parchemin pour découvrir la stack, les difficultés et les liens.</p>
     </div>
 
     <div class="chest-stage reveal" id="chest-stage">
       <div class="stage-glow"></div>
+      <span class="chest-flash" aria-hidden="true"></span>
       <span class="spark s1">✦</span><span class="spark s2">✦</span>
 
       <!-- Coffre fermé -->
@@ -182,19 +179,19 @@
 
         <div class="scrolls">
           <button class="scroll" data-project="0" type="button">
-            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-file"/></svg><span class="s-num">01</span><strong>Waxit</strong><small>E-COMMERCE</small><span class="roll bottom"></span></span>
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-file"/></svg><span class="s-num">01</span><strong>Waxit</strong><small>E-COMMERCE</small><i class="seal">✦</i><span class="roll bottom"></span></span>
             <span class="scroll-cta">DÉROULER</span>
           </button>
           <button class="scroll" data-project="1" type="button">
-            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-credit-card"/></svg><span class="s-num">02</span><strong>Teranga Pay</strong><small>FINTECH</small><span class="roll bottom"></span></span>
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-credit-card"/></svg><span class="s-num">02</span><strong>Teranga Pay</strong><small>FINTECH</small><i class="seal">✦</i><span class="roll bottom"></span></span>
             <span class="scroll-cta">DÉROULER</span>
           </button>
           <button class="scroll" data-project="2" type="button">
-            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-chart"/></svg><span class="s-num">03</span><strong>Ndiago</strong><small>DASHBOARD</small><span class="roll bottom"></span></span>
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-chart"/></svg><span class="s-num">03</span><strong>Ndiago</strong><small>DASHBOARD</small><i class="seal">✦</i><span class="roll bottom"></span></span>
             <span class="scroll-cta">DÉROULER</span>
           </button>
           <button class="scroll" data-project="3" type="button">
-            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-bookmark"/></svg><span class="s-num">04</span><strong>Sunu Learn</strong><small>EDTECH</small><span class="roll bottom"></span></span>
+            <span class="scroll-paper"><span class="roll top"></span><svg class="ic"><use href="#i-bookmark"/></svg><span class="s-num">04</span><strong>Sunu Learn</strong><small>EDTECH</small><i class="seal">✦</i><span class="roll bottom"></span></span>
             <span class="scroll-cta">DÉROULER</span>
           </button>
         </div>

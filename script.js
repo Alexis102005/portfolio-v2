@@ -115,8 +115,26 @@ if (statsList) getRepos();
   const hint = document.getElementById("prologue-hint");
   if (!prologue || !quote) return;
 
-  const lines = Array.from(quote.querySelectorAll("p"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lines = Array.from(quote.querySelectorAll("p"));
+
+  // Découpe chaque ligne en mots : chaque mot monte et s'allume au fil du scroll
+  const words = [];
+  lines.forEach((line) => {
+    const host = line.querySelector("span") || line;
+    const parts = host.textContent.trim().split(/\s+/);
+    host.textContent = "";
+    parts.forEach((word, i) => {
+      const s = document.createElement("span");
+      s.className = "pw";
+      s.textContent = word;
+      host.append(s);
+      if (i < parts.length - 1) host.append(document.createTextNode(" "));
+      words.push(s);
+    });
+  });
+  if (reduceMotion) words.forEach((w) => (w.style.opacity = 1));
+
   let ticking = false;
 
   function update() {
@@ -124,17 +142,22 @@ if (statsList) getRepos();
     const total = prologue.offsetHeight - window.innerHeight;
     const p = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
 
-    if (reduceMotion) {
-      lines.forEach((l) => (l.style.opacity = 1));
-      return;
-    }
-    // Les lignes basses sont plus pâles ; le scroll les rallume l'une après l'autre
-    lines.forEach((line, i) => {
-      const o = 0.32 + 0.68 * Math.min(1, Math.max(0, p * (lines.length + 2.2) - i * 0.95));
-      line.style.opacity = o.toFixed(3);
+    if (label) label.style.opacity = (0.95 - p * 0.85).toFixed(3);
+    if (hint) hint.style.opacity = Math.max(0, 0.9 - p * 2.4).toFixed(3);
+    if (reduceMotion) return;
+
+    // La citation glisse vers le haut quand on descend
+    quote.style.transform = `translate3d(0, ${(-p * 56).toFixed(1)}px, 0)`;
+
+    // Les mots ne restent pas fixes : ils montent et s'allument un par un
+    const n = words.length || 1;
+    words.forEach((w, i) => {
+      const start = (i / n) * 0.72;
+      const local = Math.min(1, Math.max(0, (p - start) / 0.16));
+      const ease = local * local * (3 - 2 * local);
+      w.style.opacity = (0.42 + 0.58 * ease).toFixed(3);
+      w.style.transform = `translate3d(0, ${((1 - ease) * 20).toFixed(1)}px, 0)`;
     });
-    if (label) label.style.opacity = (0.85 - p * 0.8).toFixed(3);
-    if (hint) hint.style.opacity = Math.max(0, 0.85 - p * 2.2).toFixed(3);
   }
 
   window.addEventListener("scroll", () => {
@@ -143,6 +166,7 @@ if (statsList) getRepos();
       requestAnimationFrame(update);
     }
   }, { passive: true });
+  window.addEventListener("resize", update);
   update();
 
   if (hint) {
@@ -184,7 +208,7 @@ if (statsList) getRepos();
         setTimeout(() => caret.classList.add("off"), 1600);
       }
     };
-    setTimeout(tick, 900);
+    setTimeout(tick, 1250);
   }
 
   function start() {
@@ -281,7 +305,6 @@ const PROJECTS = [
   const stage = document.getElementById("chest-stage");
   const closed = document.getElementById("chest-closed");
   const closeBtn = document.getElementById("chest-close");
-  const hint = document.getElementById("chest-hint");
   const modal = document.getElementById("parchment");
   if (!stage || !closed) return;
 
@@ -293,13 +316,11 @@ const PROJECTS = [
     stage.classList.add("open");
     closed.setAttribute("aria-hidden", "true");
     closed.tabIndex = -1;
-    if (hint) hint.textContent = "Clique sur un parchemin pour voir le projet";
   }
   function closeChest() {
-    stage.classList.remove("open");
+    stage.classList.remove("open", "bursting");
     closed.removeAttribute("aria-hidden");
     closed.tabIndex = 0;
-    if (hint) hint.textContent = "Clique sur le coffre pour l’ouvrir";
   }
 
   closed.addEventListener("click", () => {
@@ -307,11 +328,15 @@ const PROJECTS = [
       openChest();
       return;
     }
+    stage.classList.add("bursting");
     closed.classList.add("opening");
     setTimeout(() => {
       closed.classList.remove("opening");
       openChest();
-    }, 420);
+    }, 430);
+    setTimeout(() => {
+      stage.classList.remove("bursting");
+    }, 900);
   });
   if (closeBtn) closeBtn.addEventListener("click", closeChest);
 

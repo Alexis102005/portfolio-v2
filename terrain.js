@@ -84,7 +84,7 @@
 
         // Zone centrale dégagée pour le texte
         const dist = Math.sqrt(dx * dx + dy * dy);
-        let gap = smoothstep(0.12, 0.42, dist);
+        let gap = smoothstep(0.16, 0.46, dist);
 
         // Le curseur écarte doucement la matière
         if (pointer.active) {
@@ -131,7 +131,7 @@
     // Calque proche (plus grand, plus lumineux)
     drawLayer(t + 40, {
       scale: 3.1, ox: -5.7, oy: 2.3, threshold: 0.555, par: 1, speed: 0.7,
-      alpha: 0.95, seed: 47.9, maxLen: 2.9, gain: 105, gainAlpha: 3.1
+      alpha: 0.82, seed: 47.9, maxLen: 2.9, gain: 105, gainAlpha: 3.1
     });
 
     // Léger voile chaud en bas pour raccorder au rouge du hero
